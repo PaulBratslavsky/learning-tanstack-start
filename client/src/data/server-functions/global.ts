@@ -8,11 +8,5 @@ export const getGlobalData = createServerFn({
 }).handler(async (): Promise<TStrapiResponse<TGlobal>> => {
   const baseUrl = getStrapiURL()
   const url = new URL('/api/global', baseUrl)
-  const data = await api.get<TGlobal>(url.href)
-
-  console.log('##########################')
-  console.dir(data, { depth: null })
-  console.log('##########################')
-
-  return data
+  return await api.get<TGlobal>(url.href)
 })

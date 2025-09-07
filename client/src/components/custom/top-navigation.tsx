@@ -1,5 +1,6 @@
 import { Menu } from 'lucide-react'
 import type { THeader, TLink } from '../../types'
+import { Link } from '@tanstack/react-router'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -15,7 +16,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
+
 import { ThemeToggle } from './theme-toggle'
+
+import { StrapiImage } from './strapi-image'
 
 interface ITopNavigationProps {
   header?: THeader
@@ -24,37 +28,36 @@ interface ITopNavigationProps {
 export function TopNavigation({ header }: Readonly<ITopNavigationProps>) {
   if (!header) return null
   const { logo, navItems, cta } = header
-  const imageUrl = 'http://localhost:1337' + logo.image.url
+  const imageUrl = logo?.image?.url
   return (
     <section className="container mx-auto py-4">
       {/* Desktop Menu */}
       <nav className="hidden justify-between lg:flex">
         <div className="flex items-center gap-6">
           {/* Logo */}
-          <a
-            href={logo.href}
+          <Link
+            to={logo.href}
             className="flex items-center gap-2"
             target={logo.isExternal ? '_blank' : undefined}
             rel={logo.isExternal ? 'noopener noreferrer' : undefined}
           >
-            {imageUrl && (
-              <img
-                src={imageUrl}
-                className="max-h-8 dark:invert"
-                alt={logo.image.alternativeText || logo.label}
-              />
-            )}
+            <StrapiImage
+              src={imageUrl}
+              alt={logo.image.alternativeText || logo.label}
+              aspectRatio="icon"
+            />
+
             <span className="text-lg font-semibold tracking-tighter">
               {logo.label}
             </span>
-          </a>
-          <div className="flex items-center">
-            <NavigationMenu>
-              <NavigationMenuList>
-                {navItems.map((item) => renderNavItem(item))}
-              </NavigationMenuList>
-            </NavigationMenu>
-          </div>
+          </Link>
+        </div>
+        <div className="flex items-center justify-center flex-1">
+          <NavigationMenu>
+            <NavigationMenuList className="flex items-center justify-center">
+              {navItems.map((item) => renderNavItem(item))}
+            </NavigationMenuList>
+          </NavigationMenu>
         </div>
         <div className="flex gap-2">
           <Button
@@ -62,13 +65,13 @@ export function TopNavigation({ header }: Readonly<ITopNavigationProps>) {
             variant={cta.type === 'PRIMARY' ? 'default' : 'outline'}
             size="default"
           >
-            <a
-              href={cta.href}
+            <Link
+              to={cta.href}
               target={cta.isExternal ? '_blank' : undefined}
               rel={cta.isExternal ? 'noopener noreferrer' : undefined}
             >
               {cta.label}
-            </a>
+            </Link>
           </Button>
           <ThemeToggle />
         </div>
@@ -78,18 +81,18 @@ export function TopNavigation({ header }: Readonly<ITopNavigationProps>) {
       <div className="block lg:hidden mx-2">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <a
-            href={logo.href}
+          <Link
+            to={logo.href}
             className="flex items-center gap-2"
             target={logo.isExternal ? '_blank' : undefined}
             rel={logo.isExternal ? 'noopener noreferrer' : undefined}
           >
-            <img
+            <StrapiImage
               src={imageUrl}
-              className="max-h-8 dark:invert"
               alt={logo.image.alternativeText || logo.label}
+              aspectRatio="icon"
             />
-          </a>
+          </Link>
           <div className="flex gap-2">
             <Sheet>
               <SheetTrigger asChild>
@@ -101,18 +104,18 @@ export function TopNavigation({ header }: Readonly<ITopNavigationProps>) {
               <SheetContent className="overflow-y-auto">
                 <SheetHeader>
                   <SheetTitle>
-                    <a
-                      href={logo.href}
+                    <Link
+                      to={logo.href}
                       className="flex items-center gap-2"
                       target={logo.isExternal ? '_blank' : undefined}
                       rel={logo.isExternal ? 'noopener noreferrer' : undefined}
                     >
-                      <img
+                      <StrapiImage
                         src={imageUrl}
-                        className="max-h-8 dark:invert"
                         alt={logo.image.alternativeText || logo.label}
+                        aspectRatio="icon"
                       />
-                    </a>
+                    </Link>
                   </SheetTitle>
                 </SheetHeader>
                 <div className="flex flex-col gap-6 p-4">
@@ -125,13 +128,13 @@ export function TopNavigation({ header }: Readonly<ITopNavigationProps>) {
                       asChild
                       variant={cta.type === 'PRIMARY' ? 'default' : 'outline'}
                     >
-                      <a
-                        href={cta.href}
+                      <Link
+                        to={cta.href}
                         target={cta.isExternal ? '_blank' : undefined}
                         rel={cta.isExternal ? 'noopener noreferrer' : undefined}
                       >
                         {cta.label}
-                      </a>
+                      </Link>
                     </Button>
                   </div>
                 </div>
@@ -148,13 +151,18 @@ export function TopNavigation({ header }: Readonly<ITopNavigationProps>) {
 const renderNavItem = (item: TLink) => {
   return (
     <NavigationMenuItem key={item.id}>
-      <NavigationMenuLink
-        href={item.href}
-        target={item.isExternal ? '_blank' : undefined}
-        rel={item.isExternal ? 'noopener noreferrer' : undefined}
-        className="bg-background hover:bg-muted hover:text-accent-foreground group inline-flex h-10 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors"
+      <NavigationMenuLink 
+        asChild 
+        className="bg-transparent hover:bg-transparent focus:bg-transparent data-[active]:bg-transparent data-[state=open]:bg-transparent"
       >
-        {item.label}
+        <Link
+          to={item.href}
+          target={item.isExternal ? '_blank' : undefined}
+          rel={item.isExternal ? 'noopener noreferrer' : undefined}
+          className="relative inline-flex h-10 w-max items-center justify-center px-4 py-2 text-sm font-medium transition-colors hover:text-foreground/80 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
+        >
+          {item.label}
+        </Link>
       </NavigationMenuLink>
     </NavigationMenuItem>
   )
@@ -162,14 +170,14 @@ const renderNavItem = (item: TLink) => {
 
 const renderMobileNavItem = (item: TLink) => {
   return (
-    <a
+    <Link
       key={item.id}
-      href={item.href}
+      to={item.href}
       target={item.isExternal ? '_blank' : undefined}
       rel={item.isExternal ? 'noopener noreferrer' : undefined}
-      className="text-md font-semibold"
+      className="relative inline-flex w-full py-3 text-md font-semibold transition-colors hover:text-foreground/80 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:after:w-full"
     >
       {item.label}
-    </a>
+    </Link>
   )
 }

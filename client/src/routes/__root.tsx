@@ -13,6 +13,7 @@ import customCss from '../custom.css?url'
 
 import { TopNavigation } from '../components/custom/top-navigation'
 import { strapiApi } from '../data/server-functions'
+import { NotFound } from '../components/custom/not-found'
 
 export const Route = createRootRouteWithContext<{
   strapiApi: typeof strapiApi
@@ -22,6 +23,9 @@ export const Route = createRootRouteWithContext<{
     return {
       header: globalData?.data?.header,
     }
+  },
+  notFoundComponent: () => {
+    return <NotFound title="Page Not Found" message="Global not found." />
   },
   head: () => ({
     meta: [
@@ -48,6 +52,7 @@ export const Route = createRootRouteWithContext<{
     ],
   }),
 
+
   shellComponent: RootDocument,
 })
 
@@ -62,7 +67,7 @@ function RootDocument({ children }: Readonly<{ children: React.ReactNode }>) {
       <body>
         <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
           <TopNavigation header={header} />
-          <main className="container mx-auto py-6 px-2">{children}</main>
+          <main>{children}</main>
           <TanstackDevtools
             config={{
               position: 'bottom-left',

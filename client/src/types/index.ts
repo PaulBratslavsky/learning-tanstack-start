@@ -1,3 +1,5 @@
+import { Block } from "../components/blocks/block-renderer"
+
 export type TLink = {
   id: number
   href: string
@@ -7,11 +9,23 @@ export type TLink = {
   type: string | null
 }
 
+export type TCard = {
+  id: number
+  heading: string
+  text: string
+}
+
 export type TImage = {
   id: number
   documentId: string
   alternativeText: string | null
   url: string
+}
+
+export type TAuthor = {
+  fullName: string
+  bio?: string
+  image?: TImage
 }
 
 export type TLogo = {
@@ -37,6 +51,17 @@ export type TGlobal = {
   updatedAt: string
   publishedAt: string
   header: THeader
+}
+
+export type TLandingPage = {
+  id: number;
+  documentId: string;
+  title: string;
+  description: string;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string;
+  blocks: Block[];
 }
 
 export type TMetaData = {
